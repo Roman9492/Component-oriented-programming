@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// Загальний хук завантаження даних.
-// fetcher(params, signal) -> Promise<data>, params має бути JSON-серіалізованим.
-// Повертає { data, loading, error, reload }
+
 export function useFetch(fetcher, params) {
   const [result, setResult] = useState({ key: null, data: null, error: null })
   const [attempt, setAttempt] = useState(0)
@@ -22,11 +20,9 @@ export function useFetch(fetcher, params) {
         setResult({ key: requestKey, data: null, error: err.message })
       })
 
-    // cleanup: скасовуємо застарілий запит при зміні параметрів
     return () => controller.abort()
   }, [fetcher, paramsKey, requestKey])
 
-  // loading виводиться зі стану: результат ще не відповідає поточному запиту
   const loading = result.key !== requestKey
   const error = loading ? null : result.error
 

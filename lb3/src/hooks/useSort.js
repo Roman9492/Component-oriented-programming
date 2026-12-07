@@ -3,7 +3,6 @@ import { sortRows } from '../utils/sort'
 
 const TEXT_KEYS = ['place', 'region']
 
-// Сортування як derived state: оригінальний масив не змінюється
 export function useSort(rows, initialKey, initialDirection = 'desc') {
   const [sortKey, setSortKey] = useState(initialKey)
   const [sortDirection, setSortDirection] = useState(initialDirection)

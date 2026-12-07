@@ -1,4 +1,3 @@
-// Початкові значення форми фільтрів (select-и працюють зі строками)
 export const defaultFilters = {
   search: '',
   minMagnitude: '2.5',

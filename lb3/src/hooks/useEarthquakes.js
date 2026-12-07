@@ -6,10 +6,8 @@ import { filterBySearch } from '../utils/search'
 
 const DEBOUNCE_MS = 400
 
-// Композиція хуків: debounce -> useFetch -> клієнтський пошук.
-// filters: поточні значення форми, повертає дані, що відповідають вибірці.
+
 export function useEarthquakes(filters) {
-  // серіалізуємо, щоб debounce порівнював примітив (рядок), а не новий об'єкт
   const debouncedKey = useDebounce(JSON.stringify(filters), DEBOUNCE_MS)
   const applied = useMemo(() => JSON.parse(debouncedKey), [debouncedKey])
 

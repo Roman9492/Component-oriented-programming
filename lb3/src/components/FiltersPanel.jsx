@@ -26,7 +26,6 @@ function SelectField({ control, name, label, options }) {
   )
 }
 
-// Presentational: лише поля форми, стан зберігає react-hook-form (control)
 function FiltersPanel({ control, onReset }) {
   return (
     <form className="filters" onSubmit={(e) => e.preventDefault()}>

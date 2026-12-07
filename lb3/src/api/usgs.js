@@ -1,14 +1,12 @@
 const QUERY_URL = 'https://earthquake.usgs.gov/fdsnws/event/1/query'
 const DAY_MS = 24 * 60 * 60 * 1000
 
-// "45 km SW of Ridgecrest, CA" -> "Ridgecrest, CA"
 function extractRegion(place) {
   if (!place) return 'Невідомо'
   const index = place.lastIndexOf(' of ')
   return index === -1 ? place : place.slice(index + 4)
 }
 
-// Перетворюємо GeoJSON-feature USGS у плоский об'єкт для UI
 function normalizeFeature(feature) {
   const [longitude, latitude, depthKm] = feature.geometry.coordinates
   const { mag, place, time } = feature.properties
@@ -25,7 +23,6 @@ function normalizeFeature(feature) {
   }
 }
 
-// params: { minMagnitude, days, limit }. Сигнатура (params, signal) підходить для useFetch
 export async function fetchEarthquakes({ minMagnitude, days, limit }, signal) {
   const startTime = new Date(Date.now() - days * DAY_MS)
     .toISOString()
